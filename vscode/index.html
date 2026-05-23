@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education Blog Hosting</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1>Education Blog Hosting</h1>
+      <p class="subtitle">A simple static blog site for educational content with asset download support.</p>
+    </div>
+  </header>
+  <main class="container">
+    <section id="about">
+      <h2>How to add content</h2>
+      <p>All content for this site is managed in <strong>index.html</strong>. To add a new blog post or update the homepage text, edit the section below.</p>
+      <div class="note">
+        <strong>Tip:</strong> Add new posts inside the <code>&lt;div class="post-list"&gt;</code> section.
+      </div>
+    </section>
+
+    <section id="blog-posts">
+      <h2>Latest Posts</h2>
+      <div class="post-list">
+        <article class="post">
+          <h3>Getting Started with GitHub Pages</h3>
+          <p>Create new posts by copying this article block and updating the title, date, and summary text.</p>
+          <span class="meta">Published: May 23, 2026</span>
+        </article>
+        <article class="post">
+          <h3>How to Add Downloadable Documents</h3>
+          <p>If you upload a document to the assets folder, create a matching download link in this section of index.html.</p>
+          <span class="meta">Published: May 23, 2026</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2>Download Resources</h2>
+      <p>This section contains downloadable assets. Add new files inside the <code>assets/</code> folder and add an anchor link here.</p>
+      <ul class="download-list">
+        <li><a href="assets/sample-document.txt" download>Download sample document</a></li>
+      </ul>
+    </section>
+
+    <section id="add-new">
+      <h2>Add New Content</h2>
+      <p>To add a new blog entry:</p>
+      <ol>
+        <li>Edit <strong>index.html</strong>.</li>
+        <li>Add a new <code>&lt;article class="post"&gt;</code> block inside the blog posts section.</li>
+        <li>If adding a downloadable file, upload it to the <code>assets/</code> folder and add a new link in the downloads list.</li>
+      </ol>
+      <p>This single file is the main content source, so all text updates should be made here.</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <p>Created for educational blog hosting on GitHub Pages.</p>
+    </div>
+  </footer>
+  <script src="assets/script.js"></script>
+</body>
+</html>

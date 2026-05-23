@@ -1,0 +1,1 @@
+Sample Document\r\n\r\nThis is a sample downloadable document file that demonstrates how downloadable content works on this site.\r\n\r\nTo add your own downloadable document, upload it to the assets folder and add a download link to the downloads section in index.html.\r\n
