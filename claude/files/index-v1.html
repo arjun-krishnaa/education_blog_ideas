@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduLearn — Knowledge That Sticks</title>
+  <meta name="description" content="An educational blog for curious minds. Tutorials, notes, and resources." />
+
+  <!-- ═══════════════════════════════════════════════════════
+       FONTS
+  ════════════════════════════════════════════════════════ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ═══════════════════════════════════════════════════════
+       DESIGN TOKENS
+    ════════════════════════════════════════════════════════ */
+    :root {
+      --ink:        #1a1209;
+      --paper:      #faf7f2;
+      --cream:      #f2ece0;
+      --amber:      #c8841a;
+      --amber-light:#e8a83a;
+      --forest:     #2d5a3d;
+      --rust:       #b5451b;
+      --muted:      #7a6e5f;
+      --border:     #ddd5c0;
+      --card-bg:    #ffffff;
+      --tag-bg:     #ede7d9;
+
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Source Serif 4', Georgia, serif;
+      --font-mono:    'JetBrains Mono', 'Courier New', monospace;
+
+      --max-w: 1100px;
+      --radius: 4px;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       RESET & BASE
+    ════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    /* ═══════════════════════════════════════════════════════
+       HEADER / NAV
+    ════════════════════════════════════════════════════════ */
+    header {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+    }
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 2rem;
+    }
+    .logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--paper);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .logo span { color: var(--amber-light); }
+    nav { display: flex; gap: 0.25rem; align-items: center; }
+    nav a {
+      color: rgba(250,247,242,0.75);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--radius);
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:hover { color: var(--paper); background: rgba(255,255,255,0.1); text-decoration: none; }
+    nav a.active { color: var(--amber-light); }
+
+    /* Hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--paper); border-radius: 2px; transition: all 0.3s; }
+
+    /* ═══════════════════════════════════════════════════════
+       HERO BANNER
+    ════════════════════════════════════════════════════════ */
+    .hero {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 5rem 2rem 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 80% at 80% 50%, rgba(200,132,26,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(45,90,61,0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      position: relative;
+    }
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber-light);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 14ch;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--amber-light); }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(250,247,242,0.7);
+      max-width: 50ch;
+      margin-bottom: 2rem;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--amber);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.75rem 1.75rem;
+      border-radius: var(--radius);
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--amber-light); text-decoration: none; transform: translateY(-1px); }
+
+    /* ═══════════════════════════════════════════════════════
+       LAYOUT
+    ════════════════════════════════════════════════════════ */
+    .site-body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 3.5rem 2rem;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 800px) {
+      .site-body { grid-template-columns: 1fr; }
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SECTION HEADINGS
+    ════════════════════════════════════════════════════════ */
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       POST CARDS
+    ════════════════════════════════════════════════════════ */
+    .posts-grid { display: flex; flex-direction: column; gap: 2rem; }
+
+    .post-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .post-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.09); transform: translateY(-2px); }
+
+    .post-card-inner { padding: 1.75rem 2rem; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.75rem;
+    }
+    .post-date {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--forest);
+      padding: 0.2em 0.65em;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .tag.math   { background: #e8f0ea; color: #2d5a3d; }
+    .tag.science { background: #e8edf8; color: #1e3a6e; }
+    .tag.history { background: #f5e8e0; color: #7a2e10; }
+    .tag.tech    { background: #f0eaf8; color: #4a1e7a; }
+    .tag.english { background: #e0f0f5; color: #0e4a5a; }
+    .tag.general { background: var(--tag-bg); color: var(--forest); }
+
+    .post-card h2 {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.6rem;
+    }
+    .post-card h2 a { color: var(--ink); }
+    .post-card h2 a:hover { color: var(--amber); text-decoration: none; }
+
+    .post-excerpt {
+      color: var(--muted);
+      font-size: 0.97rem;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Downloads inside post cards */
+    .downloads {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 0.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--rust);
+      background: #fdf0ec;
+      border: 1px solid #f0c8b8;
+      padding: 0.35em 0.85em;
+      border-radius: 2px;
+      transition: background 0.15s;
+    }
+    .download-link:hover { background: #fae0d4; text-decoration: none; }
+    .download-link svg { flex-shrink: 0; }
+
+    .read-more {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--amber);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .read-more:hover { text-decoration: none; color: var(--amber-light); }
+
+    /* ═══════════════════════════════════════════════════════
+       FEATURED / PINNED
+    ════════════════════════════════════════════════════════ */
+    .post-card.featured {
+      border-left: 4px solid var(--amber);
+    }
+    .featured-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       SIDEBAR
+    ════════════════════════════════════════════════════════ */
+    .sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+    .sidebar-widget {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+    .widget-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--cream);
+    }
+
+    /* About widget */
+    .about-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--amber) 0%, var(--forest) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--paper);
+      font-weight: 900;
+      margin-bottom: 0.75rem;
+    }
+    .about-text { font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+
+    /* Categories */
+    .cat-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .cat-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid var(--cream);
+    }
+    .cat-list li:last-child { border-bottom: none; }
+    .cat-list a { color: var(--ink); font-weight: 600; }
+    .cat-list a:hover { color: var(--amber); text-decoration: none; }
+    .cat-count {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: var(--cream);
+      padding: 0.15em 0.55em;
+      border-radius: 99px;
+      color: var(--muted);
+    }
+
+    /* Recent posts */
+    .recent-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
+    .recent-list li { font-size: 0.9rem; line-height: 1.4; }
+    .recent-list a { color: var(--ink); font-weight: 600; }
+    .recent-list a:hover { color: var(--amber); text-decoration: none; }
+    .recent-date { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); margin-top: 0.15rem; }
+
+    /* Resources widget */
+    .resource-list { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .resource-list li a {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--rust);
+      padding: 0.4rem 0.6rem;
+      background: #fdf6f3;
+      border-radius: 3px;
+      border: 1px solid #f0d0c0;
+      transition: background 0.15s;
+    }
+    .resource-list li a:hover { background: #fae8e0; text-decoration: none; }
+
+    /* Search */
+    .search-box {
+      display: flex;
+      gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    #search-input {
+      flex: 1;
+      border: none;
+      padding: 0.6rem 0.85rem;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    #search-btn {
+      background: var(--amber);
+      border: none;
+      padding: 0.6rem 1rem;
+      cursor: pointer;
+      color: var(--ink);
+      transition: background 0.15s;
+    }
+    #search-btn:hover { background: var(--amber-light); }
+
+    /* ═══════════════════════════════════════════════════════
+       ARTICLE VIEW (hidden by default)
+    ════════════════════════════════════════════════════════ */
+    #article-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--paper);
+      z-index: 200;
+      overflow-y: auto;
+    }
+    #article-overlay.open { display: block; }
+    .article-toolbar {
+      position: sticky;
+      top: 0;
+      background: var(--ink);
+      padding: 0.9rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .back-btn {
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: none;
+      border: none;
+      letter-spacing: 0.05em;
+    }
+    .back-btn:hover { color: var(--amber-light); }
+    .article-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 3rem 2rem 5rem;
+    }
+    .article-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+    .article-content p { margin-bottom: 1.2rem; }
+    .article-content h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 2rem 0 0.75rem; }
+    .article-content h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 1.5rem 0 0.5rem; }
+    .article-content ul, .article-content ol { padding-left: 1.5rem; margin-bottom: 1.2rem; }
+    .article-content li { margin-bottom: 0.4rem; }
+    .article-content code {
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+      background: var(--cream);
+      padding: 0.15em 0.4em;
+      border-radius: 3px;
+    }
+    .article-content pre {
+      background: var(--ink);
+      color: var(--amber-light);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      padding: 1.25rem;
+      border-radius: var(--radius);
+      overflow-x: auto;
+      margin-bottom: 1.5rem;
+    }
+    .article-content blockquote {
+      border-left: 4px solid var(--amber);
+      padding-left: 1.25rem;
+      color: var(--muted);
+      font-style: italic;
+      margin: 1.5rem 0;
+    }
+    .article-downloads {
+      margin-top: 2.5rem;
+      padding: 1.5rem;
+      background: var(--cream);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .article-downloads h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin: 0 0 1rem;
+      font-weight: 700;
+    }
+
+    /* ═══════════════════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════════════════════ */
+    footer {
+      background: var(--ink);
+      color: rgba(250,247,242,0.55);
+      text-align: center;
+      padding: 2.5rem 2rem;
+      font-size: 0.85rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+    footer a { color: var(--amber-light); }
+    footer .footer-logo { font-family: var(--font-display); font-size: 1.2rem; font-weight: 900; color: var(--paper); margin-bottom: 0.5rem; }
+
+    /* ═══════════════════════════════════════════════════════
+       UTILITIES
+    ════════════════════════════════════════════════════════ */
+    .hidden { display: none !important; }
+
+    /* ═══════════════════════════════════════════════════════
+       RESPONSIVE
+    ════════════════════════════════════════════════════════ */
+    @media (max-width: 640px) {
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--ink); padding: 1rem 2rem; gap: 0.25rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .post-card-inner { padding: 1.25rem; }
+      .hero { padding: 3rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HEADER
+  ════════════════════════════════════════════════════════ -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="logo" onclick="showHome()">Edu<span>Learn</span></a>
+      <nav class="nav-links" id="nav-links">
+        <a href="#" class="active" onclick="filterPosts('all')">All Posts</a>
+        <a href="#" onclick="filterPosts('math')">Maths</a>
+        <a href="#" onclick="filterPosts('science')">Science</a>
+        <a href="#" onclick="filterPosts('tech')">Tech</a>
+        <a href="#" onclick="filterPosts('history')">History</a>
+        <a href="#" onclick="filterPosts('english')">English</a>
+      </nav>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO
+  ════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero-section">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">// Educational Blog</div>
+      <h1>Learn Deeply.<br /><em>Think</em> Clearly.</h1>
+      <p>Tutorials, study notes, resources, and articles across Mathematics, Science, Technology, History, and English — all in one place.</p>
+      <a href="#posts" class="hero-cta">
+        Browse Articles
+        <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN BODY
+  ════════════════════════════════════════════════════════ -->
+  <div class="site-body" id="posts">
+
+    <!-- MAIN COLUMN -->
+    <main>
+      <div class="section-label" id="posts-label">Latest Articles</div>
+      <div class="posts-grid" id="posts-grid">
+        <!-- ─────────────────────────────────────────────
+             ★ HOW TO ADD A NEW POST:
+             Copy one <article> block below and edit:
+               - data-category="math|science|tech|history|english|general"
+               - data-id="unique-id"
+               - .post-date → publication date
+               - .tag → subject tag
+               - h2 → post title
+               - .post-excerpt → short summary (shown on card)
+               - #content-{id} hidden div → full article HTML
+               - .downloads section → add download links (optional)
+        ────────────────────────────────────────────── -->
+
+        <!-- POST 1 — FEATURED -->
+        <article class="post-card featured" data-category="math" data-id="quadratic">
+          <div class="post-card-inner">
+            <div class="post-meta">
+              <span class="featured-badge">★ Featured</span>
+              <span class="post-date">20 May 2025</span>
+              <span class="tag math">Maths</span>
+            </div>
+            <h2><a href="#" onclick="openArticle('quadratic'); return false;">Mastering the Quadratic Formula: A Step-by-Step Guide</a></h2>
+            <p class="post-excerpt">From completing the square to discriminant analysis — everything you need to confidently solve any quadratic equation with worked examples and practice problems.</p>
+            <div class="downloads">
+              <a class="download-link" href="assets/docs/quadratic-notes.pdf" download>
+                <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Revision Notes (PDF)
+              </a>
+              <a class="download-link" href="assets/docs/quadratic-worksheet.pdf" download>
+                <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Practice Worksheet
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- POST 2 -->
+        <article class="post-card" data-category="science" data-id="photosynthesis">
+          <div class="post-card-inner">
+            <div class="post-meta">
+              <span class="post-date">15 May 2025</span>
+              <span class="tag science">Science</span>
+            </div>
+            <h2><a href="#" onclick="openArticle('photosynthesis'); return false;">Photosynthesis Explained: Light Reactions & the Calvin Cycle</a></h2>
+            <p class="post-excerpt">A clear breakdown of how plants convert sunlight into chemical energy, covering chloroplast structure, electron transport chains, and glucose synthesis.</p>
+            <div class="downloads">
+              <a class="download-link" href="assets/docs/photosynthesis-diagram.pdf" download>
+                <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Diagram Sheet (PDF)
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- POST 3 -->
+        <article class="post-card" data-category="tech" data-id="html-basics">
+          <div class="post-card-inner">
+            <div class="post-meta">
+              <span class="post-date">10 May 2025</span>
+              <span class="tag tech">Tech</span>
+            </div>
+            <h2><a href="#" onclick="openArticle('html-basics'); return false;">HTML & CSS for Beginners: Build Your First Web Page</a></h2>
+            <p class="post-excerpt">No prior experience needed. This tutorial walks you through semantic HTML5, basic CSS layout, and how to publish a page for free using GitHub Pages.</p>
+            <div class="downloads">
+              <a class="download-link" href="assets/docs/html-starter-kit.zip" download>
+                <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Starter Kit (.zip)
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- POST 4 -->
+        <article class="post-card" data-category="history" data-id="ww2-causes">
+          <div class="post-card-inner">
+            <div class="post-meta">
+              <span class="post-date">5 May 2025</span>
+              <span class="tag history">History</span>
+            </div>
+            <h2><a href="#" onclick="openArticle('ww2-causes'); return false;">The Causes of World War II: Beyond the Treaty of Versailles</a></h2>
+            <p class="post-excerpt">A nuanced look at the economic, political, and ideological forces that made the Second World War almost inevitable — and the key decisions that could have changed history.</p>
+          </div>
+        </article>
+
+        <!-- POST 5 -->
+        <article class="post-card" data-category="english" data-id="essay-writing">
+          <div class="post-card-inner">
+            <div class="post-meta">
+              <span class="post-date">28 Apr 2025</span>
+              <span class="tag english">English</span>
+            </div>
+            <h2><a href="#" onclick="openArticle('essay-writing'); return false;">How to Write a Brilliant Essay: Structure, Argument & Style</a></h2>
+            <p class="post-excerpt">From crafting a compelling thesis to building paragraph cohesion — a practical framework that works for Literature, History, and General essays at any level.</p>
+            <div class="downloads">
+              <a class="download-link" href="assets/docs/essay-structure-template.docx" download>
+                <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Essay Template (.docx)
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ═══ ADD NEW POSTS ABOVE THIS LINE ═══ -->
+      </div><!-- /posts-grid -->
+    </main><!-- /main -->
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- Search -->
+      <div class="sidebar-widget">
+        <div class="widget-title">🔍 Search</div>
+        <div class="search-box">
+          <input type="text" id="search-input" placeholder="Search articles…" oninput="searchPosts()" />
+          <button id="search-btn">
+            <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><circle cx="6.5" cy="6.5" r="4" stroke="white" stroke-width="1.8"/><path d="M10 10l3 3" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- About -->
+      <div class="sidebar-widget">
+        <div class="widget-title">About This Blog</div>
+        <div class="about-avatar">E</div>
+        <!-- ★ EDIT: Change the about text below -->
+        <p class="about-text">EduLearn is a free educational blog sharing high-quality study notes, tutorials, and downloadable resources across core school and college subjects.</p>
+      </div>
+
+      <!-- Categories -->
+      <div class="sidebar-widget">
+        <div class="widget-title">📚 Categories</div>
+        <ul class="cat-list">
+          <li><a href="#" onclick="filterPosts('all')">All Subjects</a> <span class="cat-count">5</span></li>
+          <li><a href="#" onclick="filterPosts('math')">Mathematics</a> <span class="cat-count" id="count-math">1</span></li>
+          <li><a href="#" onclick="filterPosts('science')">Science</a> <span class="cat-count" id="count-science">1</span></li>
+          <li><a href="#" onclick="filterPosts('tech')">Technology</a> <span class="cat-count" id="count-tech">1</span></li>
+          <li><a href="#" onclick="filterPosts('history')">History</a> <span class="cat-count" id="count-history">1</span></li>
+          <li><a href="#" onclick="filterPosts('english')">English</a> <span class="cat-count" id="count-english">1</span></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div class="sidebar-widget">
+        <div class="widget-title">📥 All Downloads</div>
+        <ul class="resource-list">
+          <!-- ★ ADD new downloadable files here as <li> items -->
+          <li><a href="assets/docs/quadratic-notes.pdf" download>
+            <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Quadratic Formula Notes
+          </a></li>
+          <li><a href="assets/docs/quadratic-worksheet.pdf" download>
+            <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Quadratic Worksheet
+          </a></li>
+          <li><a href="assets/docs/photosynthesis-diagram.pdf" download>
+            <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Photosynthesis Diagram
+          </a></li>
+          <li><a href="assets/docs/html-starter-kit.zip" download>
+            <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            HTML Starter Kit
+          </a></li>
+          <li><a href="assets/docs/essay-structure-template.docx" download>
+            <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Essay Template
+          </a></li>
+        </ul>
+      </div>
+
+    </aside><!-- /sidebar -->
+  </div><!-- /site-body -->
+
+  <!-- ═══════════════════════════════════════════════════════
+       ARTICLE OVERLAY
+  ════════════════════════════════════════════════════════ -->
+  <div id="article-overlay">
+    <div class="article-toolbar">
+      <button class="back-btn" onclick="closeArticle()">
+        <svg width="16" height="16" fill="none" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to Blog
+      </button>
+    </div>
+    <div class="article-content" id="article-body"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       HIDDEN ARTICLE CONTENT
+       ★ HOW TO ADD FULL ARTICLE CONTENT:
+         Add a hidden <div id="content-{id}"> with full HTML.
+         Keep id matching the data-id on the <article> card.
+  ════════════════════════════════════════════════════════ -->
+
+  <div id="content-quadratic" class="hidden">
+    <div class="post-meta" style="margin-bottom:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <span class="post-date">20 May 2025</span>
+      <span class="tag math">Maths</span>
+    </div>
+    <h1>Mastering the Quadratic Formula: A Step-by-Step Guide</h1>
+    <p>The quadratic formula is one of the most powerful tools in algebra. It allows you to solve <em>any</em> quadratic equation of the form <code>ax² + bx + c = 0</code>, even when factoring is impossible.</p>
+    <h2>The Formula</h2>
+    <pre>x = (−b ± √(b² − 4ac)) / 2a</pre>
+    <p>This gives up to two solutions (roots) for <em>x</em>.</p>
+    <h2>Step-by-Step: Worked Example</h2>
+    <p>Solve <code>2x² − 4x − 6 = 0</code></p>
+    <ol>
+      <li><strong>Identify a, b, c:</strong> a = 2, b = −4, c = −6</li>
+      <li><strong>Calculate the discriminant:</strong> b² − 4ac = 16 + 48 = 64</li>
+      <li><strong>Take the square root:</strong> √64 = 8</li>
+      <li><strong>Apply the formula:</strong> x = (4 ± 8) / 4</li>
+      <li><strong>Two solutions:</strong> x = 3 or x = −1</li>
+    </ol>
+    <h2>The Discriminant</h2>
+    <p>The value <code>b² − 4ac</code> tells you how many real roots exist:</p>
+    <ul>
+      <li><strong>Positive →</strong> Two distinct real roots</li>
+      <li><strong>Zero →</strong> One repeated real root</li>
+      <li><strong>Negative →</strong> No real roots (complex roots)</li>
+    </ul>
+    <blockquote>Always simplify the discriminant before applying the formula — it saves time and reduces errors.</blockquote>
+    <h2>Practice Problems</h2>
+    <p>Try these on your own (answers in the worksheet download below):</p>
+    <ol>
+      <li><code>x² − 5x + 6 = 0</code></li>
+      <li><code>3x² + 7x − 2 = 0</code></li>
+      <li><code>x² + 4x + 5 = 0</code> (expect no real roots)</li>
+    </ol>
+    <div class="article-downloads">
+      <h3>📥 Downloads for this article</h3>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="download-link" href="assets/docs/quadratic-notes.pdf" download>
+          <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Revision Notes (PDF)
+        </a>
+        <a class="download-link" href="assets/docs/quadratic-worksheet.pdf" download>
+          <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Practice Worksheet (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="content-photosynthesis" class="hidden">
+    <div class="post-meta" style="margin-bottom:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <span class="post-date">15 May 2025</span>
+      <span class="tag science">Science</span>
+    </div>
+    <h1>Photosynthesis Explained: Light Reactions & the Calvin Cycle</h1>
+    <p>Photosynthesis is the biological process by which green plants, algae, and some bacteria convert light energy into chemical energy stored as glucose.</p>
+    <h2>The Overall Equation</h2>
+    <pre>6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂</pre>
+    <h2>Stage 1: Light-Dependent Reactions</h2>
+    <p>These occur in the <strong>thylakoid membranes</strong> of the chloroplast. Light energy splits water molecules (photolysis), releasing oxygen as a by-product and generating ATP and NADPH.</p>
+    <h2>Stage 2: The Calvin Cycle (Light-Independent)</h2>
+    <p>This occurs in the <strong>stroma</strong>. CO₂ is fixed using the ATP and NADPH from stage 1, ultimately producing glucose through a series of enzyme-catalysed reactions.</p>
+    <ul>
+      <li>Carbon fixation by RuBisCO enzyme</li>
+      <li>Reduction of 3-PGA to G3P</li>
+      <li>Regeneration of RuBP</li>
+    </ul>
+    <div class="article-downloads">
+      <h3>📥 Downloads for this article</h3>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="download-link" href="assets/docs/photosynthesis-diagram.pdf" download>
+          <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Diagram Sheet (PDF)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="content-html-basics" class="hidden">
+    <div class="post-meta" style="margin-bottom:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <span class="post-date">10 May 2025</span>
+      <span class="tag tech">Tech</span>
+    </div>
+    <h1>HTML & CSS for Beginners: Build Your First Web Page</h1>
+    <p>HTML (HyperText Markup Language) is the skeleton of every website. CSS (Cascading Style Sheets) is the skin. Together, they give you everything you need to build a working web page.</p>
+    <h2>Your First HTML File</h2>
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hello, World!&lt;/h1&gt;
+  &lt;p&gt;This is my first web page.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+    <h2>Publishing on GitHub Pages</h2>
+    <ol>
+      <li>Create a GitHub account at github.com</li>
+      <li>Create a new repository named <code>username.github.io</code></li>
+      <li>Upload your <code>index.html</code> file</li>
+      <li>Go to Settings → Pages → Enable from main branch</li>
+      <li>Your site is live at <code>https://username.github.io</code></li>
+    </ol>
+    <div class="article-downloads">
+      <h3>📥 Downloads for this article</h3>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="download-link" href="assets/docs/html-starter-kit.zip" download>
+          <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Starter Kit (.zip)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="content-ww2-causes" class="hidden">
+    <div class="post-meta" style="margin-bottom:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <span class="post-date">5 May 2025</span>
+      <span class="tag history">History</span>
+    </div>
+    <h1>The Causes of World War II: Beyond the Treaty of Versailles</h1>
+    <p>Most textbooks list the Treaty of Versailles as the primary cause of WWII. While significant, this oversimplifies a complex web of political, economic, and ideological factors.</p>
+    <h2>Economic Instability</h2>
+    <p>The Great Depression (1929–1939) destabilised governments across Europe and created fertile ground for extremist movements promising economic revival. Unemployment in Germany peaked at over 30% by 1932.</p>
+    <h2>Failure of Appeasement</h2>
+    <p>Britain and France's policy of accommodating Hitler's territorial demands — culminating in the Munich Agreement of 1938 — was intended to prevent war but instead emboldened Nazi Germany.</p>
+    <h2>Ideology and Nationalism</h2>
+    <p>Nazi racial ideology, Italian fascism, and Japanese imperialism all operated on expansionist principles that made diplomatic resolution extraordinarily difficult.</p>
+    <blockquote>"Those who cannot remember the past are condemned to repeat it." — George Santayana</blockquote>
+  </div>
+
+  <div id="content-essay-writing" class="hidden">
+    <div class="post-meta" style="margin-bottom:1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+      <span class="post-date">28 Apr 2025</span>
+      <span class="tag english">English</span>
+    </div>
+    <h1>How to Write a Brilliant Essay: Structure, Argument & Style</h1>
+    <p>A strong essay does three things well: it makes a clear argument, supports it with evidence, and communicates it elegantly. Here's a framework that works across subjects.</p>
+    <h2>The Basic Structure</h2>
+    <ul>
+      <li><strong>Introduction:</strong> Hook → Context → Thesis statement</li>
+      <li><strong>Body Paragraphs:</strong> Point → Evidence → Analysis → Link</li>
+      <li><strong>Conclusion:</strong> Restate thesis → Synthesise arguments → Broader significance</li>
+    </ul>
+    <h2>Writing a Strong Thesis</h2>
+    <p>Your thesis should be specific, arguable, and signpost the structure of your essay. Avoid vague claims like "Shakespeare is important." Instead: "Hamlet critiques the corruption of political power through Claudius's inability to pray sincerely for forgiveness."</p>
+    <h2>Paragraph Structure (PEAL)</h2>
+    <pre>P — Point (your argument)
+E — Evidence (quote or fact)
+A — Analysis (why it matters)
+L — Link (back to the question)</pre>
+    <div class="article-downloads">
+      <h3>📥 Downloads for this article</h3>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <a class="download-link" href="assets/docs/essay-structure-template.docx" download>
+          <svg width="13" height="13" fill="none" viewBox="0 0 16 16"><path d="M8 2v8M4 7l4 4 4-4M3 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Essay Template (.docx)
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════ -->
+  <footer>
+    <div class="footer-logo">EduLearn</div>
+    <!-- ★ EDIT: Update your name / year / GitHub link below -->
+    <p>© 2025 EduLearn Blog · Hosted on <a href="https://pages.github.com" target="_blank">GitHub Pages</a></p>
+    <p style="margin-top:0.4rem;">Built with ❤️ for learners everywhere</p>
+  </footer>
+
+  <!-- ═══════════════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════════════════ -->
+  <script>
+    /* ── Mobile nav ── */
+    function toggleMenu() {
+      document.getElementById('nav-links').classList.toggle('open');
+    }
+
+    /* ── Filter posts by category ── */
+    function filterPosts(category) {
+      const cards = document.querySelectorAll('#posts-grid .post-card');
+      const label = document.getElementById('posts-label');
+      cards.forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = '';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      label.textContent = category === 'all'
+        ? 'Latest Articles'
+        : category.charAt(0).toUpperCase() + category.slice(1) + ' Articles';
+      // clear search
+      document.getElementById('search-input').value = '';
+    }
+
+    /* ── Search ── */
+    function searchPosts() {
+      const query = document.getElementById('search-input').value.toLowerCase().trim();
+      const cards = document.querySelectorAll('#posts-grid .post-card');
+      cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = (!query || text.includes(query)) ? '' : 'none';
+      });
+    }
+
+    /* ── Open article overlay ── */
+    function openArticle(id) {
+      const content = document.getElementById('content-' + id);
+      if (!content) return;
+      const overlay = document.getElementById('article-overlay');
+      document.getElementById('article-body').innerHTML = content.innerHTML;
+      overlay.classList.add('open');
+      overlay.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* ── Close article overlay ── */
+    function closeArticle() {
+      document.getElementById('article-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    /* ── Show home (reset filters) ── */
+    function showHome() {
+      filterPosts('all');
+      closeArticle();
+    }
+
+    /* ── Keyboard: Escape closes overlay ── */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeArticle();
+    });
+
+    /* ── Update category counts dynamically ── */
+    (function updateCounts() {
+      const cats = ['math','science','tech','history','english','general'];
+      cats.forEach(cat => {
+        const count = document.querySelectorAll(`.post-card[data-category="${cat}"]`).length;
+        const el = document.getElementById('count-' + cat);
+        if (el) el.textContent = count;
+      });
+    })();
+  </script>
+
+</body>
+</html>

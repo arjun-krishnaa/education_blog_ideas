@@ -1,0 +1,1 @@
+console.log("Education Blog Loaded Successfully");
